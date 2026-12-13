@@ -11,6 +11,8 @@ if (process.env.NEXT_PUBLIC_WORDPRESS_URL) {
 
 /** @type {import('next').NextConfig} */
 module.exports = withFaust({
+  // Fixture test builds go to a separate folder so they never replace the deployable build.
+  distDir: process.env.EDISHUB_DIST_DIR || '.next',
   reactStrictMode: true,
   compiler: { styledComponents: true },
   images: { remotePatterns, unoptimized: process.env.EDISHUB_LOCAL_PREVIEW === '1' },

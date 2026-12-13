@@ -1,4 +1,6 @@
 const http = require('node:http');
+const port = Number(process.env.FIXTURE_PORT || 4010);
+const origin = `http://127.0.0.1:${port}`;
 const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
 const { buildSchema, graphql } = require('graphql');
@@ -32,8 +34,8 @@ const schema = buildSchema(`
 
 const image = (id) => ({
   id, title: `Screenshot ${id}`, altText: `Resource screenshot ${id}`,
-  sourceUrl: 'http://127.0.0.1:4010/wp-content/uploads/resource.png',
-  mediaItemUrl: 'http://127.0.0.1:4010/wp-content/uploads/resource.png',
+  sourceUrl: `${origin}/wp-content/uploads/resource.png`,
+  mediaItemUrl: `${origin}/wp-content/uploads/resource.png`,
 });
 const product = {
   __typename: 'ExternalProduct', id: 'resource-1', databaseId: 1,
@@ -59,12 +61,20 @@ http.createServer(async (req, res) => {
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, woocommerce-session');
   if (req.method === 'OPTIONS') { res.writeHead(204); res.end(); return; }
   if (req.url === '/health') { res.end('ok'); return; }
+  // Test-only control: change the category name to check that pages pick up backend edits.
+  if (req.method === 'POST' && req.url === '/__fixture/category-name') {
+    let name = '';
+    for await (const chunk of req) name += chunk;
+    category.name = name || 'Development';
+    res.end('ok');
+    return;
+  }
   if (req.url.startsWith('/wp-content/uploads/')) {
     res.setHeader('Content-Type', 'image/png');
     res.end(readFileSync(join(__dirname, '../../public/images/Rectangle7.png')));
     return;
   }
-  const url = new URL(req.url, 'http://127.0.0.1:4010');
+  const url = new URL(req.url, origin);
   let body = '';
   for await (const chunk of req) body += chunk;
   const request = req.method === 'GET'
@@ -73,4 +83,4 @@ http.createServer(async (req, res) => {
   const result = await graphql({ schema, source: request.query || '', variableValues: request.variables, rootValue });
   res.setHeader('Content-Type', 'application/json');
   res.end(JSON.stringify(result));
-}).listen(4010, '127.0.0.1');
+}).listen(port, '127.0.0.1');

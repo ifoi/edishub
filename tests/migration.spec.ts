@@ -77,3 +77,19 @@ test('WordPress request failures show a recoverable message', async ({ page }) =
   await page.goto('/posts');
   await expect(page.getByRole('alert').filter({ hasText: 'Posts are unavailable.' })).toBeVisible();
 });
+
+test('category pages show backend edits after revalidation', async ({ page, request }) => {
+  const fixture = `http://127.0.0.1:${process.env.FIXTURE_PORT || '4011'}`;
+  await page.goto('/categories');
+  await expect(page.getByText('Development', { exact: true })).toBeVisible();
+  await request.post(`${fixture}/__fixture/category-name`, { data: 'Web development' });
+  try {
+    // ISR serves the old page once, then regenerates it; poll until the new name appears.
+    await expect.poll(async () => {
+      await new Promise(resolve => setTimeout(resolve, 1_100));
+      return (await request.get('/categories')).text();
+    }, { timeout: 20_000 }).toContain('Web development');
+  } finally {
+    await request.post(`${fixture}/__fixture/category-name`, { data: 'Development' });
+  }
+});

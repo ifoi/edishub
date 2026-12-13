@@ -1,5 +1,5 @@
 import Layout from 'components/Layout';
-import client from 'components/ApolloClient';
+import getClient from 'components/ApolloClient';
 import { PRODUCT_BY_SLUG_QUERY, PRODUCT_SLUGS } from 'graphql/queries/category.queries';
 import GalleryCarousel from 'components/single-product/gallery-carousel';
 import Image from 'next/image';
@@ -29,13 +29,13 @@ export default function Product({ product }) {
 }
 
 export async function getStaticProps({ params: { slug } }) {
-  const { data } = await client.query({ query: PRODUCT_BY_SLUG_QUERY, variables: { slug } });
+  const { data } = await getClient().query({ query: PRODUCT_BY_SLUG_QUERY, variables: { slug } });
   if (!data?.product) return { notFound: true, revalidate: 60 };
   return { props: { product: data.product }, revalidate: 60 };
 }
 
 export async function getStaticPaths() {
-  const { data } = await client.query({ query: PRODUCT_SLUGS });
+  const { data } = await getClient().query({ query: PRODUCT_SLUGS });
   return {
     paths: (data?.products?.nodes ?? []).filter(product => product.slug)
       .map(product => ({ params: { slug: product.slug } })),
