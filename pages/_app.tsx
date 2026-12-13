@@ -4,12 +4,9 @@ import 'styles/global.scss';
 import 'bootstrap/dist/css/bootstrap.css';
 
 import type { AppProps } from 'next/app';
-import { ApolloProvider } from '@apollo/client';
-import { client } from '../graphql/client';
 import Header from 'components/Header';
 import { useEffect } from 'react';
-import { FaustProvider } from '@faustjs/next';
-import {client as faustClient} from 'client' ;
+import { FaustProvider } from '@faustwp/core';
 
 
 function MyApp({ Component, pageProps }: AppProps) {
@@ -18,12 +15,10 @@ function MyApp({ Component, pageProps }: AppProps) {
   }, [])
   return (
     <>
-      <FaustProvider client={faustClient} pageProps={pageProps}>
-      <ApolloProvider client={client}>
+      <FaustProvider pageProps={pageProps}>
 
         <Header />
         <Component {...pageProps} />
-      </ApolloProvider>
       </FaustProvider>
     </>
   );

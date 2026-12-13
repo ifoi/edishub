@@ -1,5 +1,5 @@
 import Layout from "components/Layout";
-import client from "components/ApolloClient";
+import getClient from "components/ApolloClient";
 import Product from "components/Product";
 import {PRODUCT_BY_CATEGORY_SLUG, PRODUCT_CATEGORIES_SLUGS} from "graphql/queries/category.queries";
 import {isEmpty} from "lodash";
@@ -35,10 +35,12 @@ export async function getStaticProps(context) {
 
     const {params: { slug }} = context
 
-    const {data} = await client.query(({
+    const {data} = await getClient().query(({
         query: PRODUCT_BY_CATEGORY_SLUG,
         variables: { slug }
     }));
+
+    if (!data?.productCategory) return { notFound: true, revalidate: 60 };
 
     return {
         props: {
@@ -51,7 +53,7 @@ export async function getStaticProps(context) {
 }
 
 export async function getStaticPaths () {
-    const { data } = await client.query({
+    const { data } = await getClient().query({
         query: PRODUCT_CATEGORIES_SLUGS
     })
 
@@ -65,6 +67,6 @@ export async function getStaticPaths () {
 
     return {
         paths: pathsData,
-        fallback: true
+        fallback: 'blocking'
     }
 }

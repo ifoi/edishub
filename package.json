@@ -8,49 +8,37 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "generate": "gqty generate",
-    "deploy": "npm run build && gh-pages -d .next"
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test",
+    "dev:local": "node scripts/dev-local.cjs"
   },
   "dependencies": {
     "@apollo/client": "^3.14.1",
-    "@faustjs/next": "^0.15.9",
-    "@faustwp/cli": "^4.1.2",
     "@faustwp/core": "^4.1.2",
     "@popperjs/core": "^2.11.6",
-    "@types/styled-components": "^5.1.26",
     "bootstrap": "^5.2.2",
     "graphql": "^16.15.0",
-    "micro-cors": "^0.1.1",
+    "lodash": "^4.18.1",
     "next": "16.5.1",
     "nprogress": "^0.2.0",
     "react": "19.3.1",
     "react-bootstrap": "^2.5.0",
     "react-dom": "19.3.1",
-    "react-google-forms-hooks": "^1.2.4",
     "react-icons": "^4.6.0",
     "react-youtube": "^10.0.0",
     "sass": "^1.55.0",
-    "styled-components": "^5.3.6"
+    "styled-components": "^6.7.0"
   },
   "devDependencies": {
-    "@gqty/cli": "^3.3.0-alpha-d8cdbf6.0",
-    "@types/node": "^18.8.5",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^22.0.0",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "babel-plugin-styled-components": "^2.0.7",
-    "dotenv-flow": "^3.2.0",
     "eslint": "9.39.5",
     "eslint-config-next": "16.5.1",
-    "typescript": "^4.8.4"
+    "typescript": "^5.9.3"
   },
-  "overrides": {
-    "@types/react": "19.3.3",
-    "@types/react-dom": "19.3.0",
-    "react-google-forms-hooks": {
-      "react": "$react"
-    }
-  },
-  "allowScripts": {
-    "styled-components@5.3.6": true
+  "engines": {
+    "node": "^22.13.0 || >=24.0.0"
   }
 }

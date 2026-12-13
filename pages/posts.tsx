@@ -1,19 +1,17 @@
-import { client } from 'client';
-import Post from 'components/post'
+import { useQuery } from '@apollo/client';
+import { GET_POSTS } from 'graphql/queries/post.queries';
+import Post from 'components/post';
 
-
-export default function PostsPage( ) {
-  const { usePosts } = client;
-  const posts = usePosts()?.nodes ;
-
+export default function PostsPage() {
+  const { loading, error, data } = useQuery(GET_POSTS);
+  if (loading) return <p role="status">Loading posts...</p>;
+  if (error) return <p role="alert">Posts are unavailable. Please try again later.</p>;
+  const posts = data?.posts?.nodes ?? [];
   return (
-    <div>
-      <h1> My posts page  </h1>
-      {posts.map( post => (
-        <div key={post.id}>
-          <Post  post={post} />
-        </div>
-      ))}
-    </div>
-    );
+    <main className="container">
+      <h1>Posts</h1>
+      {posts.length === 0 && <p>No posts yet.</p>}
+      {posts.map(post => <Post key={post.id} post={post} />)}
+    </main>
+  );
 }

@@ -1,5 +1,5 @@
 import Layout from "components/Layout";
-import client from 'components/ApolloClient';
+import getClient from 'components/ApolloClient';
 import ParentCategoriesBlock from "components/category/category-block/ParentCategoriesBlock";
 import { GET_CATEGORIES_QUERY } from "graphql/queries/category.queries";
 import { isEmpty } from 'lodash';
@@ -21,7 +21,7 @@ export default function Categories(props) {
 
 export async function getStaticProps() {
 
-	const { data } = await client.query({
+	const { data } = await getClient().query({
 		query: GET_CATEGORIES_QUERY,
 	});
 

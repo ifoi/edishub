@@ -1,17 +1,16 @@
-// import { config as coreConfig } from '@faustjs/core';
+import { setConfig } from '@faustwp/core';
+import { sessionMiddleware, sessionAfterware } from './graphql/session';
 
-// if (!process.env.NEXT_PUBLIC_WORDPRESS_URL) {
-//   console.error(
-//     'You must provide a NEXT_PUBLIC_WORDPRESS_URL environment variable, did you forget to load your .env.local file?',
-//   );
-// }
-
-// /**
-//  * @type {import("@faustjs/core").Config}
-//  */
-// export default coreConfig({
-//   wpUrl: process.env.NEXT_PUBLIC_WORDPRESS_URL,
-//   apiClientSecret: process.env.FAUSTWP_SECRET_KEY,
-// });
-
-export {}
+export default setConfig({
+  templates: {},
+  possibleTypes: { Product: ['SimpleProduct', 'VariableProduct', 'ExternalProduct', 'GroupProduct'] },
+  useGETForQueries: false,
+  plugins: [{
+    apply(hooks) {
+      hooks.addFilter('apolloClientOptions', 'edishub/woocommerce-session', options => ({
+        ...options,
+        link: sessionMiddleware.concat(sessionAfterware.concat(options.link)),
+      }));
+    },
+  }],
+});
