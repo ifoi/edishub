@@ -3,15 +3,9 @@ import Head from 'next/head'
 
 import EdisMantra from 'components/EdisMantra'
 import ResourceCard from 'components/ResourceCard'
-import { useQuery } from '@apollo/client'
-import { GET_RESOURCES } from 'graphql/queries/resource.queries'
 import FeaturedSection from 'components/FeaturedSection'
 
 export default function Home() {
-  const { loading, error, data } = useQuery(GET_RESOURCES)
-  console.log(loading)
-  console.log(error)
-  console.log(data)
   return (
     <div>
       <Head>

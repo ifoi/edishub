@@ -1,36 +1,48 @@
-## EdisHub project
+# EdisHub
 
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+EdisHub is a Next.js Pages Router app for curated learning resources. It uses React 19, Faust 4, Apollo, and styled-components 6.
 
-## Getting Started
+Use Node.js 22.13+ or 24+ and npm. `package-lock.json` is the dependency lockfile.
 
-First, run the development server:
+## Run the local preview
 
-```bash
-npm run dev
-# or
-yarn dev
+```sh
+npm ci
+npm run dev:local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://127.0.0.1:3000. This command starts the app and a local GraphQL fixture on port 4010. It uses sample WordPress data and does not connect to a live WordPress site. Press Ctrl+C to stop both servers.
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+Try `/posts`, `/categories`, `/category/development`, and `/product/graphql-fundamentals`. The existing landing page and dashboard still contain placeholder content. The login and signup screens do not implement authentication.
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
+## Connect WordPress
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+Copy `.env.example` to `.env.local`. Set `NEXT_PUBLIC_WORDPRESS_URL` to your WordPress site URL, including `https://`. The backend needs WPGraphQL and the WooCommerce GraphQL schema used by the resource queries. Install the FaustWP plugin and set `FAUST_SECRET_KEY` if you enable Faust authentication features.
 
-## Learn More
+```sh
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+The app uses `NEXT_PUBLIC_WORDPRESS_URL` for all WordPress requests. The old `NEXT_PUBLIC_WORDPRESS_SITE_URL` variable is no longer needed.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Check and build
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+| Command | Purpose |
+| --- | --- |
+| `npm run lint` | Check JavaScript and React Hooks |
+| `npm run typecheck` | Check TypeScript |
+| `npm test` | Build the production app against the local fixture, then run browser tests |
+| `npm run build` | Build against the configured WordPress backend |
+| `npm start` | Serve the production build |
 
-## Deploy on Vercel
+Install the test browser once before running `npm test`:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```sh
+npx playwright install chromium --only-shell
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+The tests use ports 3217 and 4010. They cover page rendering, posts, gallery navigation, image loading, missing products, server-rendered styles, and WooCommerce session handling. Test output stays in `test-results/`.
+
+A production build needs a reachable WordPress backend because the category and product pages fetch data during the build. Deploy the app to a host that supports Next.js server rendering and API routes. The old GitHub Pages deployment command cannot serve these routes.
+
+The local preview and tests set `EDISHUB_LOCAL_PREVIEW=1` to serve fixture images directly. Leave this variable unset when you build for deployment so Next.js optimizes images.

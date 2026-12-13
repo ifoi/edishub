@@ -40,6 +40,8 @@ export async function getStaticProps(context) {
         variables: { slug }
     }));
 
+    if (!data?.productCategory) return { notFound: true, revalidate: 60 };
+
     return {
         props: {
             categoryName: data?.productCategory?.name ?? '',
@@ -65,6 +67,6 @@ export async function getStaticPaths () {
 
     return {
         paths: pathsData,
-        fallback: true
+        fallback: 'blocking'
     }
 }
