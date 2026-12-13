@@ -41,8 +41,8 @@ import Link from "next/link";
 
 export default function ExploreResourcesPage() {
 	return (
-		<RootWrapperExploreResourcesPage>
-			<Rectangle15>
+        <RootWrapperExploreResourcesPage>
+            <Rectangle15>
 				<ExploreDevelopmentResources>
 					Explore Development
 					<br />
@@ -68,36 +68,38 @@ export default function ExploreResourcesPage() {
 					alt="image of TrendingTopic1"
 				/>
 			</Rectangle15>
-			<SelectYourLevelOfLearning_0001>Select Your Level of Learning</SelectYourLevelOfLearning_0001>
-			<Group39>
+            <SelectYourLevelOfLearning_0001>Select Your Level of Learning</SelectYourLevelOfLearning_0001>
+            <Group39>
 				<Rectangle24 />
 			</Group39>
-			<Group40>
+            <Group40>
 				<Rectangle24 />
 			</Group40>
-			<Group41>
+            <Group41>
 				<Rectangle24 />
 			</Group41>
-			<Beginner>Beginner</Beginner>
-			<Intermediate>Intermediate</Intermediate>
-			<Advanced>Advanced</Advanced>
-			<MaySelectOnlyOne>(may select only one)</MaySelectOnlyOne>
-			<Rectangle44 />
-			<Continue    >
-				<Link href="/ResourceCartegories" >
-					<a style={{
+            <Beginner>Beginner</Beginner>
+            <Intermediate>Intermediate</Intermediate>
+            <Advanced>Advanced</Advanced>
+            <MaySelectOnlyOne>(may select only one)</MaySelectOnlyOne>
+            <Rectangle44 />
+            <Continue    >
+				<Link
+                    href="/ResourceCartegories"
+                    style={{
 						color: "white",
 						textDecoration: "none",
 					}}>
+					
 						Continue
-					</a>
+					
 				</Link>
 			</Continue>
-			<OrViewAllDevelopmentResources>
+            <OrViewAllDevelopmentResources>
 				or view all development resources
 			</OrViewAllDevelopmentResources>
-		</RootWrapperExploreResourcesPage>
-	);
+        </RootWrapperExploreResourcesPage>
+    );
 }
 
 const RootWrapperExploreResourcesPage = styled.div`

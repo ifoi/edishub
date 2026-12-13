@@ -15,23 +15,27 @@ function DashboardNav(props: Props) {
       <Usercard />
       <div className="row mt-5">
         <div className="col-md-2">
-          <Link href="/dashboard/recent">
-            <a className={`text-decoration-none dashboard-link  ${router.asPath === '/dashboard/recent' ? 'active' : ''}`}>
+          <Link
+            href="/dashboard/recent"
+            className={`text-decoration-none dashboard-link  ${router.asPath === '/dashboard/recent' ? 'active' : ''}`}>
+            
               Recently Viewed
-            </a>
+            
           </Link>
         </div>
 
         <div className="col-md-2">
-          <Link href="/dashboard/collections">
-            <a className={`text-decoration-none dashboard-link  ${router.asPath === '/dashboard/collections' ? 'active' : ''}`}>
+          <Link
+            href="/dashboard/collections"
+            className={`text-decoration-none dashboard-link  ${router.asPath === '/dashboard/collections' ? 'active' : ''}`}>
+            
               Collections
-            </a>
+            
           </Link>
         </div>
       </div>
     </div>
-  )
+  );
 }
 
 export default DashboardNav

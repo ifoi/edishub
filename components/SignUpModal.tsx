@@ -57,10 +57,10 @@ function SignUpModal(props: Props) {
               </div>
 
               <div className='mt-4'>
-                <p>Already have an account? <Link href='/login'>
-                  <a data-bs-dismiss="modal" aria-label="Close">
+                <p>Already have an account? <Link href='/login' data-bs-dismiss="modal" aria-label="Close">
+                  
                     Log in
-                  </a>
+                  
                 </Link></p>
               </div>
             </div>
@@ -68,7 +68,7 @@ function SignUpModal(props: Props) {
         </div>
       </div>
     </div>
-  )
+  );
 }
 
 export default SignUpModal

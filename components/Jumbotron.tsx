@@ -50,12 +50,20 @@ function Jumbotron(props: Props) {
           <p className="fs-4">The internet is an ocean full of resources. Let’s help you cast your net and find what’s right for you.</p>
           
           <h1> <span className="special-text">Want to be the first to know when we launch? </span>  </h1>
-          <Link href="/waitlist">
-            <a className="btn purple-btn btn-lg " type="button" rel="norefferer noopener">  Please click here, to get on the waiting list, so you can be one of the first </a>
+          <Link
+            href="/waitlist"
+            className="btn purple-btn btn-lg "
+            type="button"
+            rel="norefferer noopener">
+              Please click here, to get on the waiting list, so you can be one of the first 
           </Link>
           
-          <Link href="/temp_resources">
-            <a className="btn blue-btn btn-lg" type="button" rel="norefferer noopener">Explore Resources</a>
+          <Link
+            href="/temp_resources"
+            className="btn blue-btn btn-lg"
+            type="button"
+            rel="norefferer noopener">
+            Explore Resources
           </Link>
           {/* <Link href="/temp_resources">
             <a className="btn white-btn btn-lg mx-4" type="button" rel="norefferer noopener">View Dashboard</a>
@@ -67,12 +75,18 @@ function Jumbotron(props: Props) {
           */}
         </div>
         <div className={styles.imageFormat}>
-          <Image src={AmicoImg} alt="amico" />
+          <Image
+            src={AmicoImg}
+            alt="amico"
+            style={{
+              maxWidth: "100%",
+              height: "auto"
+            }} />
         </div>
       </div>
       <SignUpModal />
     </div>
-  )
+  );
 }
 
 export default Jumbotron

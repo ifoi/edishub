@@ -59,10 +59,15 @@ const GalleryCarousel = ({gallery}) => {
                         return (
                             <div key={item?.id} className={`${opacity} banner-img-container absolute top-0 left-0`}>
                                 <Image
-                                    src={item?.mediaItemUrl} loading="lazy" alt={ item?.altText ? item?.altText : item?.title }
-                                />
+                                    src={item?.mediaItemUrl}
+                                    loading="lazy"
+                                    alt={ item?.altText ? item?.altText : item?.title }
+                                    style={{
+                                        maxWidth: "100%",
+                                        height: "auto"
+                                    }} />
                             </div>
-                        )
+                        );
                     })
                 }
                 <div className="slider-button">
@@ -75,7 +80,7 @@ const GalleryCarousel = ({gallery}) => {
                 </div>
             </div>
         </div>
-    )
+    );
 }
 
 export default GalleryCarousel

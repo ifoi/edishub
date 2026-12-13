@@ -11,8 +11,10 @@ function Header(props: Props) {
   return (
     <div className="container">
       <header className="d-flex flex-wrap align-items-center justify-content-center justify-content-md-between py-3 border-bottom">
-        <Link href='/'>
-          <a className="d-flex align-items-center col-md-3 mb-2 mb-md-0 text-dark text-decoration-none">&#123; EdisHub &#125;</a>
+        <Link
+          href='/'
+          className="d-flex align-items-center col-md-3 mb-2 mb-md-0 text-dark text-decoration-none">
+          &#123; EdisHub &#125;
         </Link>
 
         <nav className="navbar navbar-expand-lg">
@@ -64,7 +66,7 @@ function Header(props: Props) {
         </div>
       </header>
     </div>
-  )
+  );
 }
 
 

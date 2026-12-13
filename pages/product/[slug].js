@@ -36,8 +36,8 @@ export default function Product(props) {
     // console.table(product.externalUrl)  // test url 
 
 	return (
-		<Layout>
-			{ product ? (
+        <Layout>
+            { product ? (
 				<div className="single-product container mx-auto my-32 px-4 xl:px-0">
 					<div className="grid md:grid-cols-2 gap-4">
 						<Link href= {tempUrl} >
@@ -52,7 +52,10 @@ export default function Product(props) {
                                     width= "120"
                                     height="90"
                                     srcSet={ product?.image?.srcSet }
-                                />
+                                    style={{
+                                        maxWidth: "100%",
+                                        height: "auto"
+                                    }} />
 							) : null }
 						</div> 
                          </Link>
@@ -77,8 +80,8 @@ export default function Product(props) {
 			) : (
 				''
 			) }
-		</Layout>
-	);
+        </Layout>
+    );
 };
 
 
